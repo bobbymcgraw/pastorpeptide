@@ -44,7 +44,8 @@ Semaglutide
 - **0.25 mg** once weekly for 4 weeks (treatment initiation).
 - After 4 weeks, increase to **0.5 mg** once weekly.
 - If additional glycemic control is needed after at least 4 weeks, increase to **1 mg** once weekly.
-- Maximum recommended dose: **1 mg** once weekly.
+- If additional glycemic control is needed after at least 4 weeks on 1 mg, increase to **2 mg** once weekly.
+- Maximum recommended dose: **2 mg** once weekly.
 
 **Wegovy** (for weight management):
 

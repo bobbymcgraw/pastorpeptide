@@ -13,7 +13,7 @@ import Layout from '../layouts/Layout.astro';
   </header>
 
   <nav class="toc-bar">
-    <button class="toc-toggle" id="tocToggle">
+    <button class="toc-toggle" id="tocToggle" type="button" aria-expanded="false" aria-controls="tocMenu">
       📋 Table of Contents <span class="arrow">▼</span>
     </button>
     <div class="toc-menu" id="tocMenu">
@@ -126,6 +126,7 @@ import Layout from '../layouts/Layout.astro';
       <div class="commandment">Thou shalt not begin with fifteen things at once.</div>
       <p>Start simple. One or two peptides. Learn how your body responds. Then build.</p>
       <p><strong>GLP-1s</strong> are usually the best first step — most people notice the most bang-for-buck here before adding anything else.</p>
+      <div class="warn-card"><strong>⚠️ Not for everyone:</strong> do not use GLP-1s if you or a family member has had <strong>medullary thyroid carcinoma</strong>, or if you have <strong>MEN 2</strong>. Not for use in pregnancy or breastfeeding. Talk to a doctor first, especially with a history of pancreatitis, gallbladder or kidney disease, or if you take diabetes medication.</div>
       <table>
         <thead><tr><th>Goal</th><th>Common Options</th></tr></thead>
         <tbody>
@@ -156,6 +157,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="chapter-label">Chapter 5</span>
       <h2>🇺🇸 Trusted U.S. Vendors</h2>
       <p class="chapter-sub"><em>The Shepherd's Approved Flock</em></p>
+      <p class="disclosure"><strong>Disclosure:</strong> Some links and coupon codes below are referral or affiliate links. I may earn a commission if you use them, at no extra cost to you.</p>
 
       <div class="vendor-card">
         <h4>🧊 Glacier Aminos</h4>
@@ -234,11 +236,11 @@ import Layout from '../layouts/Layout.astro';
       <span class="chapter-label">Chapter 7</span>
       <h2>🛒 Buy the Basics</h2>
       <p class="chapter-sub"><em>The offering plate is open</em></p>
+      <p class="disclosure"><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases.</p>
       <p>You'll need some supplies. Here's where to get them:</p>
       <ul>
         <li>📦 <a href="https://www.amazon.com/hz/wishlist/ls/4NVB6UEOLPDR?ref_=wl_share" target="_blank"><strong>Amazon Essential Supplies Cart</strong></a> — Most of what you need in one place</li>
-        <li>💧 <a href="https://www.amscomedical.com/product-index/bacteriostatic/bacteriostatic-water-for-injection-usp-30ml-mdv-794" target="_blank"><strong>BAC Water — Full Case</strong></a> — Best value if you're committed</li>
-        <li>💧 <a href="https://avasresearchsupply.lovable.app/product/bacteriostatic-water" target="_blank"><strong>BAC Water — Individual Bottles</strong></a> — If you just need a few</li>
+        <li>💧 <a href="/links#hospira-suppliers"><strong>BAC Water Suppliers</strong></a> — Single bottles or full cases, listed in the Directory</li>
         <li>🎁 <a href="https://goodlifesupplies.com" target="_blank"><strong>Goodies Website</strong></a> — Other accessories. Password: <code>goodies</code></li>
       </ul>
     </section>
@@ -275,6 +277,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="chapter-label">Chapter 10</span>
       <h2>🩸 Know Your Numbers</h2>
       <p class="chapter-sub"><em>The Tithe of Data</em></p>
+      <p class="disclosure"><strong>Disclosure:</strong> The Function Health link is a referral link, and I may receive a benefit if you sign up.</p>
       <p>If you want to know whether peptides are actually working, you need baseline numbers — and a way to track them.</p>
       <p>The Pastor's recommendation: <a href="https://my.functionhealth.com/signup?code=RMCGRAW10&_saasquatch=RMCGRAW10" target="_blank"><strong>Function Health</strong></a></p>
       <p>Once a year, I get a full panel done. Midway through, I do a smaller check-in panel. Two to three weeks later, I get detailed clinician notes from a functional health perspective. The improvement in my numbers over time has been real, measurable, and motivating.</p>
@@ -325,13 +328,14 @@ import Layout from '../layouts/Layout.astro';
       <span class="chapter-label">Reference</span>
       <h2>📚 Extra Resources</h2>
       <p class="chapter-sub"><em>The Extended Canon</em></p>
+      <p class="disclosure"><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases.</p>
       <table class="resource-table">
         <thead><tr><th>Resource</th><th>Link</th></tr></thead>
         <tbody>
           <tr><td>🧊 How to store your peptides</td><td><a href="/guides/storage-guide-peptides-aminos-more">Storage Guide</a></td></tr>
           <tr><td>🧬 Peptide categories by function</td><td><a href="/guides/peptide-categories">Peptide Categories</a></td></tr>
           <tr><td>💉 Using them daily? Get a pen</td><td><a href="/guides/pens-how-to">Pens — How To</a></td></tr>
-          <tr><td>💧 BAC Water (full case)</td><td><a href="https://www.amscomedical.com/product-index/bacteriostatic/bacteriostatic-water-for-injection-usp-30ml-mdv-794" target="_blank">amscomedical.com</a></td></tr>
+          <tr><td>💧 BAC water</td><td><a href="/links#hospira-suppliers">Supplier list</a></td></tr>
           <tr><td>🏷️ Label your peptides</td><td><a href="https://amzn.to/4qh9UgT" target="_blank">Amazon Labels</a></td></tr>
           <tr><td>📦 Amazon supplies cart</td><td><a href="https://www.amazon.com/hz/wishlist/ls/4NVB6UEOLPDR?ref_=wl_share" target="_blank">Full Cart</a></td></tr>
           <tr><td>🧠 Dr. Seeds' Peptide Protocols</td><td><a href="https://drive.google.com/file/d/1wQBv1e_RcBIj9t7xltSW7FzknGON1re5/view?usp=sharing" target="_blank">View PDF</a></td></tr>
@@ -343,6 +347,7 @@ import Layout from '../layouts/Layout.astro';
         </tbody>
       </table>
       <div class="callout">🧠 <strong>The Pastor's single-peptide recommendation, if you could only buy one:</strong> <em><a href="/compounds/retatrutide-deep-dive">Retatrutide</a>.</em></div>
+      <div class="warn-card"><strong>⚠️ Before you consider it:</strong> Retatrutide is still in clinical trials and is <strong>not FDA-approved</strong>. GLP-1 class drugs carry a warning about thyroid C-cell tumors: do not use them if you or a family member has had <strong>medullary thyroid carcinoma</strong>, or if you have <strong>MEN 2</strong>. Not for use in pregnancy or breastfeeding. Talk to a doctor first, especially with a history of pancreatitis, gallbladder or kidney disease, or if you take diabetes medication.</div>
     </section>
 
     <section class="section" id="appA">
@@ -475,6 +480,7 @@ import Layout from '../layouts/Layout.astro';
       <span class="chapter-label">Appendix D</span>
       <h2>💉 Retatrutide Dosing Schedule</h2>
       <p class="chapter-sub"><em>The Sermon on the Reta</em></p>
+      <div class="warn-card"><strong>⚠️ Before you consider it:</strong> Retatrutide is still in clinical trials and is <strong>not FDA-approved</strong>. GLP-1 class drugs carry a warning about thyroid C-cell tumors: do not use them if you or a family member has had <strong>medullary thyroid carcinoma</strong>, or if you have <strong>MEN 2</strong>. Not for use in pregnancy or breastfeeding. Talk to a doctor first, especially with a history of pancreatitis, gallbladder or kidney disease, or if you take diabetes medication.</div>
       <table class="reta-table">
         <thead><tr><th>Phase</th><th>Dose</th></tr></thead>
         <tbody>
@@ -679,7 +685,7 @@ import Layout from '../layouts/Layout.astro';
     padding: 8px 0 16px;
     border-top: 1px solid rgba(255,255,255,0.08);
   }
-  .toc-menu.open { display: block; }
+  .toc-menu.open { display: block; max-height: calc(100vh - 120px); overflow-y: auto; }
   .toc-menu a {
     display: block;
     padding: 6px 24px;
@@ -696,6 +702,8 @@ import Layout from '../layouts/Layout.astro';
   }
 
   .section {
+    /* clears the sticky Table of Contents bar on top of the site header */
+    scroll-margin-top: 20px;
     padding: 48px 0 0;
   }
   .chapter-accent {
@@ -769,9 +777,14 @@ import Layout from '../layouts/Layout.astro';
 <script>
   const toggle = document.getElementById('tocToggle');
   const menu = document.getElementById('tocMenu');
-  toggle?.addEventListener('click', () => {
-    toggle.classList.toggle('open');
-    menu?.classList.toggle('open');
+  const setToc = (open: boolean) => {
+    toggle?.classList.toggle('open', open);
+    menu?.classList.toggle('open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+  };
+  toggle?.addEventListener('click', () => setToc(!menu?.classList.contains('open')));
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setToc(false);
   });
 
   let baseSize = 17;

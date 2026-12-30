@@ -1,7 +1,7 @@
 // Regression tests for the calculator math in src/lib/calc.js.
 // Run with: node scripts/test-calc.mjs
 
-import { reconstitution, blendDose, nasal, tdee, lbToKg, inToCm } from '../src/lib/calc.js';
+import { reconstitution, blendDose, nasal, tdee, lbToKg, inToCm, formatAmount, drawStatus } from '../src/lib/calc.js';
 
 let failures = 0;
 
@@ -74,6 +74,41 @@ function assertClose(actual, expected, label, tolerance = 0.01) {
 {
   assertClose(lbToKg(185), 83.914, 'lbToKg', 0.01);
   assertClose(inToCm(70), 177.8, 'inToCm', 0.01);
+}
+
+function assertEqual(actual, expected, label) {
+  if (actual !== expected) {
+    console.error(`FAIL: ${label} — expected ${expected}, got ${actual}`);
+    failures += 1;
+  } else {
+    console.log(`ok   ${label}`);
+  }
+}
+
+// display precision: never round a real draw to a different or zero dose
+assertEqual(formatAmount(12.5, 1), '12.5', 'format keeps half units');
+assertEqual(formatAmount(10, 1), '10', 'format drops trailing zero');
+assertEqual(formatAmount(0.4, 1), '0.4', 'format keeps sub-unit draws');
+assertEqual(formatAmount(0.02, 1), '<0.1', 'format never shows a real draw as 0');
+assertEqual(formatAmount(0, 1), '0', 'format zero');
+
+// draw limits
+{
+  const status = (vial, water, dose) => drawStatus(reconstitution(vial, water, dose).units, dose, vial);
+  assertEqual(status(10, 2, 250), 'over-vial', 'mg/mcg mix-up is caught');
+  assertEqual(status(10, 2, 10), 'over-syringe', 'whole vial in 2 mL exceeds one syringe');
+  assertEqual(status(10, 1, 10), 'high', 'exactly 100 units still fits');
+  assertEqual(status(5, 2, 0.25), 'good', '10 units is good');
+  assertEqual(status(10, 1, 4.5), 'ok', '45 units is ok');
+  assertEqual(status(10, 1, 0.5), 'low', '5 units is low');
+  assertEqual(status(5, 2, 0), 'none', 'no dose, no status');
+}
+
+// water direction: the page tells people which way to move the slider
+{
+  const less = reconstitution(5, 1, 0.25).units;
+  const more = reconstitution(5, 3, 0.25).units;
+  assertEqual(more > less, true, 'more water means more units to draw');
 }
 
 if (failures > 0) {

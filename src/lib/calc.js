@@ -38,3 +38,22 @@ export function lbToKg(lb) {
 export function inToCm(inches) {
   return inches * 2.54;
 }
+
+// Trim to a sensible precision so a real draw is never rounded away.
+// 12.5 stays 12.5 (not 13) and 0.4 stays 0.4 (not 0).
+export function formatAmount(value, decimals) {
+  if (value > 0 && value < 10 ** -decimals) return `<${10 ** -decimals}`;
+  return String(Number(value.toFixed(decimals)));
+}
+
+// Classify a U-100 syringe draw. Vial and syringe limits come first: they mean
+// the numbers are wrong, not just inconvenient.
+export function drawStatus(units, neededMg, availableMg) {
+  const EPS = 1e-9;
+  if (!(units > 0)) return 'none';
+  if (neededMg > availableMg * (1 + EPS)) return 'over-vial';
+  if (units > 100 + EPS) return 'over-syringe';
+  if (units > 50 + EPS) return 'high';
+  if (units < 10 - EPS) return 'low';
+  return units > 40 + EPS ? 'ok' : 'good';
+}

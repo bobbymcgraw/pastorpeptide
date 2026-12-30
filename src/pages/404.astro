@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Page Not Found" description="That page has wandered from the flock. Here's the way back.">
+  <div class="wrap not-found">
+    <span class="chapter-label">404 &mdash; Lost Sheep</span>
+    <h1>This page has wandered off</h1>
+    <p>The link may be old, or the address may have a typo. Try one of these instead:</p>
+    <div class="grid grid-cards">
+      <a class="card" href="/"><h3>Starter Guide</h3></a>
+      <a class="card" href="/compounds"><h3>Peptide Encyclopedia</h3></a>
+      <a class="card" href="/guides"><h3>Guides &amp; 101s</h3></a>
+      <a class="card" href="/reconstitution-calculator"><h3>Reconstitution Calculator</h3></a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .wrap.not-found { padding: 64px 20px 40px; }
+  .grid { margin-top: 28px; }
+</style>

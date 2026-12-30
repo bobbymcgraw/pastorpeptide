@@ -92,7 +92,7 @@ import '../styles/calc-page.css';
           </div>
         </div>
 
-        <div class="unit-warning" id="unitWarning" hidden></div>
+        <div class="unit-warning" id="unitWarning" role="status" hidden></div>
       </div>
 
       <div class="callout">
@@ -123,7 +123,7 @@ import '../styles/calc-page.css';
         </div>
 
         <div id="blendResults" class="blend-results"></div>
-        <div class="unit-warning" id="blendUnitWarning" hidden></div>
+        <div class="unit-warning" id="blendUnitWarning" role="status" hidden></div>
       </div>
 
       <div class="callout">
@@ -185,6 +185,8 @@ import '../styles/calc-page.css';
             <span class="result-value" id="nasalOutTotal">50</span>
           </div>
         </div>
+
+        <div class="unit-warning" id="nasalWarning" role="status" hidden></div>
       </div>
 
       <div class="callout">
@@ -466,6 +468,7 @@ import '../styles/calc-page.css';
   }
   .unit-warning.low { background: rgba(226, 71, 55, 0.12); color: var(--amber-red); }
   .unit-warning.high { background: rgba(226, 71, 55, 0.12); color: var(--amber-red); }
+  .unit-warning.error { background: var(--gold); color: var(--white); }
   .unit-warning.good { background: rgba(71, 76, 61, 0.12); color: var(--moss, var(--navy)); }
 
   .callout {
@@ -486,7 +489,7 @@ import '../styles/calc-page.css';
 </style>
 
 <script>
-  import { reconstitution, blendDose, nasal as nasalMath } from '../lib/calc.js';
+  import { reconstitution, blendDose, nasal as nasalMath, formatAmount, drawStatus } from '../lib/calc.js';
 
   const vialMg = document.getElementById('vialMg') as HTMLInputElement;
   const waterMl = document.getElementById('waterMl') as HTMLInputElement;
@@ -499,6 +502,13 @@ import '../styles/calc-page.css';
   const outDoses = document.getElementById('outDoses')!;
   const unitWarning = document.getElementById('unitWarning')!;
 
+  function showWarning(el: HTMLElement, level: string, text: string) {
+    el.hidden = level === 'none';
+    el.className = `unit-warning ${level}`;
+    // Only touch the text when it changes, so screen readers aren't spammed.
+    if (el.textContent !== text) el.textContent = text;
+  }
+
   let doseUnit: 'mcg' | 'mg' = 'mcg';
 
   function recalc() {
@@ -510,25 +520,31 @@ import '../styles/calc-page.css';
     const { concentration, volumeToDrawMl, units, dosesPerVial } = reconstitution(vial, water, doseMg);
 
     waterMlValue.textContent = `${water.toFixed(1)} mL`;
-    outConcentration.textContent = `${concentration.toFixed(2)} mg/mL`;
-    outVolume.textContent = `${volumeToDrawMl.toFixed(2)} mL`;
-    outUnits.textContent = `${units.toFixed(0)} units`;
-    outDoses.textContent = dosesPerVial > 0 ? dosesPerVial.toFixed(1) : '—';
+    outConcentration.textContent = `${formatAmount(concentration, 2)} mg/mL`;
 
-    unitWarning.hidden = false;
-    unitWarning.className = 'unit-warning';
-    if (units === 0) {
-      unitWarning.hidden = true;
-    } else if (units < 10) {
-      unitWarning.classList.add('low');
-      unitWarning.textContent = '⚠️ Under 10 units — a small measuring error is a big percentage error at this volume. Consider less water to concentrate the dose.';
-    } else if (units > 50) {
-      unitWarning.classList.add('high');
-      unitWarning.textContent = '⚠️ Over 50 units — that\'s a larger volume under the skin and more likely to leave a bump. Consider more water to dilute the dose.';
-    } else {
-      unitWarning.classList.add('good');
-      unitWarning.textContent = '✅ Right in the 10–40 unit sweet spot.';
+    const status = drawStatus(units, doseMg, vial);
+    if (status === 'over-vial') {
+      outVolume.textContent = '—';
+      outUnits.textContent = '—';
+      outDoses.textContent = '—';
+      const hint = doseUnit === 'mg' ? ' Did you mean mcg? 1 mg = 1,000 mcg.' : '';
+      showWarning(unitWarning, 'error', `🛑 Stop — that dose (${formatAmount(doseMg, 3)} mg) is more than the whole vial holds (${formatAmount(vial, 3)} mg). Check your numbers and units.${hint}`);
+      return;
     }
+
+    outVolume.textContent = `${formatAmount(volumeToDrawMl, 3)} mL`;
+    outUnits.textContent = `${formatAmount(units, 1)} units`;
+    outDoses.textContent = dosesPerVial > 0 ? formatAmount(dosesPerVial, 1) : '—';
+
+    const messages: Record<string, [string, string]> = {
+      none: ['none', ''],
+      'over-syringe': ['error', '🛑 That\'s more than a 100-unit (1 mL) syringe holds. Double-check the dose, the unit (mg vs. mcg), and the vial strength.'],
+      high: ['high', '⚠️ Over 50 units — that\'s a larger volume under the skin and more likely to leave a bump. Less water would make the draw smaller for the same dose.'],
+      low: ['low', '⚠️ Under 10 units — a small measuring error is a big percentage error at this volume. More water would make the draw larger and easier to measure for the same dose.'],
+      ok: ['good', '✅ A little above the 10–40 unit sweet spot, but still a manageable volume.'],
+      good: ['good', '✅ Right in the 10–40 unit sweet spot.'],
+    };
+    showWarning(unitWarning, ...messages[status]);
   }
 
   unitButtons.forEach((btn) => {
@@ -613,30 +629,28 @@ import '../styles/calc-page.css';
       const name = nameInput.value.trim() || `Peptide ${i + 1}`;
 
       const { doseMg, doseMcg } = blendDose(mg, water, drawMl);
+      const doseText = drawMl > water ? '—' : doseMcg < 1000 ? `${formatAmount(doseMcg, 1)} mcg` : `${formatAmount(doseMg, 2)} mg`;
 
       const resultRow = document.createElement('div');
       resultRow.className = 'blend-result-row';
       resultRow.innerHTML = `
         <span class="blend-result-name">${name}</span>
-        <span class="blend-result-dose">${doseMcg < 1000 ? doseMcg.toFixed(0) + ' mcg' : doseMg.toFixed(2) + ' mg'}</span>
+        <span class="blend-result-dose">${doseText}</span>
       `;
       blendResults.appendChild(resultRow);
     });
 
-    blendUnitWarning.hidden = false;
-    blendUnitWarning.className = 'unit-warning';
-    if (units === 0 || rows.length === 0) {
-      blendUnitWarning.hidden = true;
-    } else if (units < 10) {
-      blendUnitWarning.classList.add('low');
-      blendUnitWarning.textContent = '⚠️ Under 10 units — a small measuring error is a big percentage error at this volume.';
-    } else if (units > 50) {
-      blendUnitWarning.classList.add('high');
-      blendUnitWarning.textContent = '⚠️ Over 50 units — a larger volume under the skin, more likely to leave a bump.';
-    } else {
-      blendUnitWarning.classList.add('good');
-      blendUnitWarning.textContent = '✅ Right in the 10–40 unit sweet spot.';
-    }
+    const messages: Record<string, [string, string]> = {
+      none: ['none', ''],
+      'over-vial': ['error', `🛑 Stop — that draw is more liquid than the whole vial holds (${formatAmount(water * 100, 1)} units).`],
+      'over-syringe': ['error', '🛑 That\'s more than a 100-unit (1 mL) syringe holds. Double-check your draw.'],
+      high: ['high', '⚠️ Over 50 units — a larger volume under the skin, more likely to leave a bump.'],
+      low: ['low', '⚠️ Under 10 units — a small measuring error is a big percentage error at this volume.'],
+      ok: ['good', '✅ A little above the 10–40 unit sweet spot, but still a manageable volume.'],
+      good: ['good', '✅ Right in the 10–40 unit sweet spot.'],
+    };
+    const status = rows.length === 0 ? 'none' : drawStatus(units, drawMl, water);
+    showWarning(blendUnitWarning, ...messages[status]);
   }
 
   blendWaterMl.addEventListener('input', recalcBlend);
@@ -658,6 +672,7 @@ import '../styles/calc-page.css';
   const nasalOutPerSpray = document.getElementById('nasalOutPerSpray')!;
   const nasalOutSprays = document.getElementById('nasalOutSprays')!;
   const nasalOutTotal = document.getElementById('nasalOutTotal')!;
+  const nasalWarning = document.getElementById('nasalWarning')!;
 
   let nasalDoseUnit: 'mcg' | 'mg' = 'mcg';
 
@@ -671,10 +686,18 @@ import '../styles/calc-page.css';
     const { concentration, mgPerSpray, mcgPerSpray, spraysNeeded, totalSprays } = nasalMath(totalMg, liquidMl, sprayMl, doseMg);
 
     nasalLiquidMlValue.textContent = `${liquidMl.toFixed(1)} mL`;
-    nasalOutConcentration.textContent = `${concentration.toFixed(2)} mg/mL`;
-    nasalOutPerSpray.textContent = mcgPerSpray < 1000 ? `${mcgPerSpray.toFixed(0)} mcg` : `${mgPerSpray.toFixed(2)} mg`;
-    nasalOutSprays.textContent = spraysNeeded.toFixed(1);
-    nasalOutTotal.textContent = totalSprays.toFixed(0);
+    nasalOutConcentration.textContent = `${formatAmount(concentration, 2)} mg/mL`;
+    nasalOutPerSpray.textContent = mcgPerSpray < 1000 ? `${formatAmount(mcgPerSpray, 1)} mcg` : `${formatAmount(mgPerSpray, 2)} mg`;
+    nasalOutTotal.textContent = formatAmount(totalSprays, 0);
+
+    if (doseMg > totalMg) {
+      nasalOutSprays.textContent = '—';
+      const hint = nasalDoseUnit === 'mg' ? ' Did you mean mcg? 1 mg = 1,000 mcg.' : '';
+      showWarning(nasalWarning, 'error', `🛑 Stop — that dose (${formatAmount(doseMg, 3)} mg) is more than the whole bottle holds (${formatAmount(totalMg, 3)} mg). Check your numbers and units.${hint}`);
+    } else {
+      nasalOutSprays.textContent = formatAmount(spraysNeeded, 2);
+      showWarning(nasalWarning, 'none', '');
+    }
   }
 
   nasalUnitButtons.forEach((btn) => {

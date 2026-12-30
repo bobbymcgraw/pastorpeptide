@@ -43,6 +43,8 @@
 
 html {
   background: var(--cream);
+  /* keep jump targets clear of the 60px sticky header */
+  scroll-padding-top: 76px;
 }
 
 body {
@@ -378,6 +380,15 @@ img {
   border: none;
   padding: 0;
   font-size: 1rem;
+}
+
+/* Back link sits on its own line above the page label */
+.header .back { display: table; margin-bottom: 14px; }
+
+.disclosure {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 20px;
 }
 
 @media (max-width: 600px) {

@@ -30,7 +30,6 @@ const sections = [
       { name: "Mel's Wraps", href: 'https://www.jotform.com/form/250625543955159' },
       { name: 'Medex Supply', href: 'https://medexsupply.com/' },
       { name: "Mike's 3D Goods", href: 'https://www.etsy.com/shop/mikes3dgoods/?etsrc=sdt' },
-      { name: 'Molecular Mischief', href: 'https://molecularmischief.com/' },
       { name: 'PenHerGize', href: 'https://form.jotform.com/251936166011149' },
       { name: 'Peppy Pens', href: 'https://www.peppypens.com/' },
       { name: 'Peptide Test', href: 'https://peptidetest.com/' },
@@ -69,7 +68,6 @@ const sections = [
   {
     group: 'US Resellers',
     links: [
-      { name: "Raven's Nest", href: 'https://ravensclass.com/' },
       { name: "Sam's Supplies", href: 'https://sams-supplies.net/' },
       { name: 'Joyous', href: 'https://joyousbuys.my.canva.site/' },
     ],
@@ -82,7 +80,6 @@ const sections = [
       { name: 'Peptide Test — Hospira', href: 'https://peptidetest.com/products/pfizer-hospira-bacteriostatic-water-30ml-vial' },
       { name: 'Bacteriostatic Water', href: 'https://www.bacteriostaticwater.com/' },
       { name: 'Beyond Health', href: 'https://bacteriostaticwatercanada.com/' },
-      { name: 'Molecular Mischief', href: 'https://molecularmischief.com/' },
       { name: 'Underground Supply', href: 'https://www.undergroundsupply.shop/' },
       { name: 'Syringes Needle Depot', href: 'https://syringesneedlesdepot.com/' },
       { name: 'West End Medical Supply', href: 'https://westendmedicalsupply.com/collections/sterile-solutions' },
@@ -125,11 +122,12 @@ const sections = [
     <span class="chapter-label">The Church Directory</span>
     <h1>Links</h1>
     <p class="lede">Every vendor, supply shop, and community link the congregation has passed around &mdash; kept current, promo codes stripped out. Nothing here is an endorsement; do your own homework before you spend a dollar.</p>
+    <p class="disclosure"><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases.</p>
   </div>
 
   <div class="wrap groups">
     {sections.map(({ group, note, links }) => (
-      <section class="group">
+      <section class="group" id={group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
         <h2>{group}</h2>
         {note && <p class="group-note">{note}</p>}
         <ul class="link-list">
