@@ -6,7 +6,7 @@ tags: []
 ---
 What Are Batch Numbers (And Why They Matter)?
 
-![](/images/content/unnamed-3-300x144.png)
+![Example QR code label with batch number RT10-2025-01](../../assets/content/unnamed-3-300x144.png)
 
 *A Simple Guide to Knowing What’s in Your Peptide Vial*
 If you’re using peptides—or thinking about it—there’s one small detail that makes a big difference:

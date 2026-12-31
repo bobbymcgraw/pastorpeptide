@@ -34,4 +34,4 @@ My personal favorite are the NovoPens for being tactile and smooth but I want to
 Resources
 
 Pens Pictures w/Description
-![](/images/content/afda4a0722354063b0347f470425c2b336756f9adbf64c3ca28d58593861df37.jpeg)
+![Comparison of ten reusable injection pen models, from V2 to plastic, with notes on size, dose capacity and feel](../../assets/content/afda4a0722354063b0347f470425c2b336756f9adbf64c3ca28d58593861df37.jpeg)

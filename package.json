@@ -9,6 +9,7 @@
     "test": "node scripts/test-calc.mjs"
   },
   "dependencies": {
-    "astro": "^5.1.1"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.5"
   }
 }

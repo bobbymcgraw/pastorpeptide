@@ -4,7 +4,7 @@ group: "US Vendors (Light Gray)"
 date: "2025-09-17 16:34:21"
 tags: []
 ---
-![](/images/content/nexaph-300x211.jpg)
+![Nexaph website homepage](../../assets/content/nexaph-300x211.jpg)
 **SNP - Nexaph Pharmacy**
 Nexapha or Shanghai Nexa Pharmacy is a US based wholesaler with a website and online payment methods.
 While more expensive than the other Dark Gray vendors, they offer superior group testing on even single product.

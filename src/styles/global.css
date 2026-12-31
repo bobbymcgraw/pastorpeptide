@@ -145,6 +145,7 @@ tr:nth-child(even) td { background: var(--cream); }
 
 img {
   max-width: 100%;
+  height: auto;
   border-radius: var(--radius);
   display: block;
   box-shadow: var(--shadow);

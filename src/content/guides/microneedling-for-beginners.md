@@ -102,7 +102,7 @@ tags: []
   - Botulinum toxin A blocks acetylcholine signaling in the superficial dermis, which can slightly relax tiny muscle fibers attached to the skin and reduce sebum and sweat gland activity without fully paralyzing deeper facial muscles.​
   - Microneedling (or microneedle devices/patches) creates uniform, controlled micro‑channels in the epidermis/upper dermis; diluted toxin applied or delivered through these channels spreads in a very thin, superficial sheet rather than in a few deep bolus injections.
 
-![](/images/content/dr-pen-a1-cartridges-skin-rejuvenation-advantages-and-benefits.webp)
-![](/images/content/depth-of-needle-pain.jpeg) ![](/images/content/microneedle-facial-patterns.jpeg) ![](/images/content/microneedling-depths-skin-layers.webp)
+![Chart of microneedling cartridge types and the skin concerns each is recommended for](../../assets/content/dr-pen-a1-cartridges-skin-rejuvenation-advantages-and-benefits.webp)
+![Diagram of microneedle depths in skin, from 0.25 mm for fine lines to 2.2 mm for very deep scars](../../assets/content/depth-of-needle-pain.jpeg) ![Drawing of a face with arrows showing microneedling stroke directions](../../assets/content/microneedle-facial-patterns.jpeg) ![Dr. Pen microneedling depth guide listing recommended depths for face and body areas](../../assets/content/microneedling-depths-skin-layers.webp)
  
-![](/images/content/microneedling-pen-movement-patterns.png)
+![Table of microneedling pen movement patterns: vertical, horizontal, diagonal, small loops, zigzag, big loops and spiral](../../assets/content/microneedling-pen-movement-patterns.png)

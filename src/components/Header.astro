@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import mark from '../assets/pastor-peptide-mark-320.png';
 const nav = [
   { href: '/', label: 'Start Here' },
   { href: '/seminary', label: 'The Seminary' },
@@ -18,7 +20,7 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/">
-      <img class="brand-mark" src="/images/pastor-peptide-mark-320.png" alt="" width="36" height="36" />
+      <Image class="brand-mark" src={mark} alt="" width={36} height={36} layout="fixed" loading="eager" />
       <span class="brand-name">Pastor Peptide</span>
     </a>
 

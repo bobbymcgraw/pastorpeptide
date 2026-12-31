@@ -4,7 +4,7 @@ group: "Peptide 101"
 date: "2025-10-06 14:20:11"
 tags: []
 ---
-![](/images/content/pep-intranasal-spray-instructions-100mcg.png)
+![Peptide intranasal spray instructions: ingredients, mixing directions and usage at about 100 mcg per spray](../../assets/content/pep-intranasal-spray-instructions-100mcg.png)
 
 ### **Peptides to Consider Taking Intranasally**
 

@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import avatar from '../assets/pastor-avatar.jpg';
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout title="Starter Guide" description="A no-nonsense guide to your peptide journey — what peptides are, where to start, how to buy safely, and how to mix and dose them, from someone who's walked the road before you.">
   <header class="hero">
-    <img class="hero-avatar" src="/images/pastor-avatar.jpg" alt="Pastor Peptide" />
+    <Image class="hero-avatar" src={avatar} alt="Pastor Peptide" width={140} height={140} layout="fixed" priority />
     <h1>The <span>Pastor Peptide</span><br />Starter Guide</h1>
     <p class="hero-sub">A no-nonsense guide to your peptide journey — from someone who's walked the road before you</p>
     <div class="hero-quote">

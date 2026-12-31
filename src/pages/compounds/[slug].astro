@@ -1,6 +1,6 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { COMPOUND_GROUP_COLORS } from '../../lib/groups';
 import { makeExcerpt } from '../../lib/excerpt';
 
@@ -8,19 +8,19 @@ export async function getStaticPaths() {
   const compounds = await getCollection('compounds');
   return compounds.map((entry) => {
     const related = compounds
-      .filter((c) => c.data.group === entry.data.group && c.slug !== entry.slug)
+      .filter((c) => c.data.group === entry.data.group && c.id !== entry.id)
       .sort((a, b) => a.data.title.localeCompare(b.data.title))
       .slice(0, 4);
     return {
-      params: { slug: entry.slug },
+      params: { slug: entry.id },
       props: { entry, related },
     };
   });
 }
 
 const { entry, related } = Astro.props;
-const { Content } = await entry.render();
-const description = makeExcerpt(entry.body);
+const { Content } = await render(entry);
+const description = makeExcerpt(entry.body ?? '');
 ---
 <ArticleLayout
   title={entry.data.title}
@@ -37,7 +37,7 @@ const description = makeExcerpt(entry.body);
       <h3>Related in {entry.data.group}</h3>
       <div class="related-grid">
         {related.map((r) => (
-          <a class="related-card" href={`/compounds/${r.slug}`}>{r.data.title}</a>
+          <a class="related-card" href={`/compounds/${r.id}`}>{r.data.title}</a>
         ))}
       </div>
     </div>

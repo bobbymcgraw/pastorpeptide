@@ -4,7 +4,7 @@ group: "Overseas Vendors (Dark Gray)"
 date: "2025-09-18 15:01:59"
 tags: ["Dark Gray", "US Warehouse", "Vendor"]
 ---
-🎉 \*\*New Vendor Addition: They have US Warehouses and ordering is only done via e-mail.\*\*
+🎉 **New Vendor Addition: They have US Warehouses and ordering is only done via e-mail.**
 GB (GYC) Peptides
 How to Order
 • Please email info@gbpeptides.com.

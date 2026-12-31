@@ -37,7 +37,7 @@ Not sure where to keep your **peptides**? Here’s a simple breakdown:
 
   ![Hospira BAC water.jpg](https://assets.skool.com/f/04058a020f70494facb3b173e1d1c883/5d67277027464e32ac20c4355b19fa666ed912f88bc24835b09350594a7bbffd "Hospira BAC water.jpg")
 
-  - Store in a cool, dark place **(**e.g., a cupboard or drawer at room temperature) or the refrigerator.
+  - Store in a cool, dark place (e.g., a cupboard or drawer at room temperature) or the refrigerator.
   - Unopened: Refer to Expiration Date printed on the vial.
     - Note: Multiple lab and user tests have shown that unopened BAC water often remains viable beyond its expiration date. However, **use your own discretion** when deciding whether to use expired BAC water.
   - Opened (pierced): Official guidance recommends discarding 28 days after first use.

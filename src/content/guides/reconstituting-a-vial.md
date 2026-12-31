@@ -33,5 +33,5 @@ Here are the step-by-step directions on how to reconstitute a vial of peptide us
 ### Storage and Final Steps
 
 1. **Label and Store:** Once fully reconstituted, immediately place the peptide vial into the refrigerator ($2^{\circ}$C to $8^{\circ}$C).
-   - Label the vial with the date of reconstitution and the new concentration (e.g., "10mg/mL - Reconstituted ").
+   - Label the vial with the date of reconstitution and the new concentration (e.g., "10mg/mL - Reconstituted").
 2. **Safety:** Always store the peptide away from light and excessive heat, and discard the reconstituted solution according to the compound's specific shelf-life guidelines.

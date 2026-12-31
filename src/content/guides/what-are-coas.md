@@ -6,7 +6,7 @@ tags: []
 ---
 What Are COAs (Certificates of Analysis)?
 
-![](/images/content/screenshot-2025-09-27-at-6-27-28-pm-176x300.png)
+![Example Janoshik test report for a tirzepatide vial](../../assets/content/screenshot-2025-09-27-at-6-27-28-pm-176x300.png)
 
 *Why You Should Never Inject a Peptide Without One*
 If you’re using peptides—or thinking about it—there’s one document you need to understand:

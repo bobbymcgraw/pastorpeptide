@@ -32,9 +32,9 @@ In the past few years, peptides have gained attention because they can be used t
 
 They’re not magic, but they work *with* your body to help it run better.
 **💉 How Do You Take Them?**
-Most peptides come in a **lyophilized (freeze-dried) powder** form and will require reconstitution**.** After mixing, peptides are typically administered using a **tiny insulin syringe injected just under the skin** (subcutaneous or SubQ). Some peptides, especially those targeting the brain or mood, can be administered via a **nasal spray**. A few are available as **oral capsules or topical creams**.
+Most peptides come in a **lyophilized (freeze-dried) powder** form and will require reconstitution. After mixing, peptides are typically administered using a **tiny insulin syringe injected just under the skin** (subcutaneous or SubQ). Some peptides, especially those targeting the brain or mood, can be administered via a **nasal spray**. A few are available as **oral capsules or topical creams**.
 While some people work with a medical provider or clinic, many users learn to dose, reconstitute, and administer peptides on their own using safe practices.
-![](/images/content/peptide-delivery-methods.png)
+![Peptide delivery methods: syringe, nasal spray, insulin pen, pills and cream](../../assets/content/peptide-delivery-methods.png)
 **⚠️ Are They Safe?**
 When used the right way—under medical supervision—most peptides are very safe. But here’s the catch: not all peptides are legit. Don’t buy random stuff online from shady websites. It’s not worth the risk. Use a trusted clinic or source.
 **🧠 The Bottom Line**

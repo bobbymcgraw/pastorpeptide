@@ -25,7 +25,7 @@ const grouped = groupBy(compounds, COMPOUND_GROUP_ORDER);
         <h2><span class="group-dot"></span>{group}</h2>
         <div class="grid grid-cards">
           {items.map((c) => (
-            <a class="card" href={`/compounds/${c.slug}`} data-title={c.data.title.toLowerCase()}>
+            <a class="card" href={`/compounds/${c.id}`} data-title={c.data.title.toLowerCase()}>
               <h3>{c.data.title}</h3>
             </a>
           ))}

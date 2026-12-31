@@ -21,7 +21,7 @@ const grouped = groupBy(vendors, VENDOR_GROUP_ORDER);
         <h2>{group}</h2>
         <div class="grid grid-cards">
           {items.map((c) => (
-            <a class="card" href={`/vendors/${c.slug}`}>
+            <a class="card" href={`/vendors/${c.id}`}>
               <h3>{c.data.title}</h3>
             </a>
           ))}

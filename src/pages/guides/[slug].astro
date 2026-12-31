@@ -1,19 +1,19 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { makeExcerpt } from '../../lib/excerpt';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
   return guides.map((entry) => ({
-    params: { slug: entry.slug },
+    params: { slug: entry.id },
     props: { entry },
   }));
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
-const description = makeExcerpt(entry.body);
+const { Content } = await render(entry);
+const description = makeExcerpt(entry.body ?? '');
 ---
 <ArticleLayout
   title={entry.data.title}

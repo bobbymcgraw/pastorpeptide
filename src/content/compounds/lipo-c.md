@@ -17,10 +17,10 @@ tags: []
 
 ***Clinically Proven Effective Dosing Ranges for each ingredient are as follows:***
 
-- ***Methionine****: usually 25–100mg per injection*
-- ***Choline****: often 50–100mg*
-- ***L-Carnitine****: clinical fat loss/metabolic doses are 250–1,000mg per injection, sometimes more for performance use.*
-- ***B5 (Dexpanthenol)****: usually supportive at 10–25mg*
+- ***Methionine**: usually 25–100mg per injection*
+- ***Choline**: often 50–100mg*
+- ***L-Carnitine**: clinical fat loss/metabolic doses are 250–1,000mg per injection, sometimes more for performance use.*
+- ***B5 (Dexpanthenol)**: usually supportive at 10–25mg*
 
 **Primary focus:**
 
