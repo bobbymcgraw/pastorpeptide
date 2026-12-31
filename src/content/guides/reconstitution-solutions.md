@@ -44,7 +44,7 @@ tags: ["BAC", "reconstitute"]
 ![Three 10 mL vials of bacteriostatic GA water](../../assets/content/ga-water-300x289.jpg)
 
 - **What it is:** A specialty diluent composed of 3% glycerin, 1% acetic acid, and 0.9% benzyl alcohol, giving a final solution with a pH around 3. Supplied in a multi-dose vial (MDV).
-- **Why it’s used:** Provides stability for peptides that degrade rapidly in neutral solutions. The acidic environment (thanks to acetic acid) extends shelf life, while glycerin reduces sting upon injection, and benzyl alcohol prevents bacterial growth.**
+- **Why it’s used:** Provides stability for peptides that degrade rapidly in neutral solutions. The acidic environment (thanks to acetic acid) extends shelf life, while glycerin reduces sting upon injection, and benzyl alcohol prevents bacterial growth.
 - **Peptide examples:** Most commonly used with *AOD-9604* (hence “AOD water”), but also suitable for *fragile metabolic peptides like MOTS-c and analogues* that prefer acidic stabilization.
 
 ### **Bacteriostatic 0.9% Sodium Chloride (MDV)**
